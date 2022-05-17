@@ -43,17 +43,22 @@ Support for FUGAsseM is available via [the FUGAsseM channel](https://forum.bioba
 
 ## Running commands
 * direct-default
+
 `fugassem --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --output fugassem_output_default`
 
 * union-default
+
 `fugassem --go-mode union --go-level 5 --threads 5 --local-job 2 --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --output fugassem_output_union`
 
 * union-restrict
+
 `fugassem --minimum-prevalence 0.01 --minimum-number 20 --minimum-coverage 0.1 --go-mode union --go-level 5 --threads 5 --local-job 2 --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --output fugassem_output_union_restrict`
 
 * universal
+
 `fugassem --minimum-prevalence 0.01 --minimum-number 20 --minimum-coverage 0.1 --go-mode universal --go-level 0.01 --threads 5 --local-job 2 --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --output fugassem_output_universal`
 
 * bug-specific
+
 `fugassem --minimum-prevalence 0.01 --minimum-number 20 --go-mode "bug-specific" --go-level 5 --threads 5 --local-job 2 --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --output fugassem_output_specific`
 
