@@ -32,7 +32,7 @@ Support for FUGAsseM is available via [the FUGAsseM channel](https://forum.bioba
     - [3.3 FUGAsseM outputs](#33-fugassem-outputs)
     	- [3.3.1 Integrated prediction](#331-integrated-prediction)
     	- [3.3.2 Individual prediction](#332-individual-prediction)
-    	- [3.3.3 Intermediate output](#334-intermediate-output)
+    	- [3.3.3 Intermediate output](#333-intermediate-output)
 - [4. Predicting functions using FUGAsseM with advanced setting](#4-predicting-functions-using-fugassem-with-advanced-setting)
     - [4.1 Run FUGAsseM for merged informative GO terms](#41-run-fugassem-using-for-informative-GO-terms)
     - [4.2 Run FUGAsseM for universal informative GO terms](#42-run-fugassem-for-universal-informative-GO-terms)
