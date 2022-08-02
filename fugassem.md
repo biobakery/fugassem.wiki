@@ -588,7 +588,7 @@ Cluster_100559  GO:0003979      GO      0.18    0
 
 
 ## 4. Predicting functions using FUGAsseM with advanced setting
-FUGAsseM can perform predictions for a defined set of functions. Considering the hierarchical structures of the GO set, FUGAsseM provides several options to select informative terms (i.e. terms contain a certain number of genes without any child term passing the criteria) for predictions.  
+FUGAsseM can perform predictions for a defined set of functions. Considering the hierarchical structures of the GO set, FUGAsseM provides several options to select informative terms (i.e. terms contain a certain number of genes without any child term passing the criteria) for predictions.
 
 ### 4.1 Run FUGAsseM for merged informative GO terms
 
@@ -619,11 +619,11 @@ fugassem --go-mode union --go-level 5 --threads 5 --local-job 2 --basename demo_
 	which yields:
 				
 	```
-feature func    category        score   raw_ann
-Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.0     0
-Cluster_100559  GO:0003700:[MF] DNA-binding transcription factor activity       MF      0.12    0
-Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.02    0
-Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.56    0
+	feature func    category        score   raw_ann
+	Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.0     0
+	Cluster_100559  GO:0003700:[MF] DNA-binding transcription factor activity       MF      0.12    0
+	Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.02    0
+	Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.56    0
 	...
 	```
 		
@@ -655,10 +655,10 @@ fugassem --go-mode universal --go-level 5 --threads 5 --local-job 2 --basename d
 				
 	```
 	feature func    category        score   raw_ann
-Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.02    0
-Cluster_100559  GO:0003700:[MF] DNA-binding transcription factor activity       MF      0.15    0
-Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.02    0
-Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.38    0
+	Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.02    0
+	Cluster_100559  GO:0003700:[MF] DNA-binding transcription factor activity       MF      0.15    0
+	Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.02    0
+	Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.38    0
 	...
 	```
 	
@@ -690,10 +690,10 @@ fugassem --go-mode "bug-specific" --go-level 5 --threads 5 --local-job 2 --basen
 				
 	```
 	feature func    category        score   raw_ann
-Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.06    0
-Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.02    0
-Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.44    0
-Cluster_100559  GO:0005886:[CC] plasma membrane CC      0.4     0
+	Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.06    0
+	Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.02    0
+	Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.44    0
+	Cluster_100559  GO:0005886:[CC] plasma membrane CC      0.4     0
 	...
 	```
 	
@@ -726,9 +726,9 @@ fugassem --minimum-prevalence 0.01 --minimum-number 20 --minimum-coverage 0.1 --
 				
 	```
 	feature func    category        score   raw_ann
-Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.01    0
-Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.01    0
-Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.37    0
-Cluster_100559  GO:0005886:[CC] plasma membrane CC      0.39    0
+	Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.01    0
+	Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.01    0
+	Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.37    0
+	Cluster_100559  GO:0005886:[CC] plasma membrane CC      0.39    0
 	...
 	```
