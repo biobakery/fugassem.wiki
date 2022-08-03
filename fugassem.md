@@ -1,6 +1,6 @@
 <h1>Welcome to the FUGAsseM tutorial</h1>
 
-**FUGAsseM** (**F**unction predictor of **U**ncharacterized **G**ene products by **Asse**ssing high-dimensional community data in **M**icrobiome) is a computational tool based on “guilt by association” to predict functions of novel gene products in the context of microbial communities. It uses machine learning methods to predict functions of microbial proteins by integrating multiple types of community-based data, such as co-expression patterns from metatranscriptomics (MTX), co-localization patterns from metagenomic (MGX) assemblies, homologous-based annotation, domain-based annotations, etc.
+**FUGAsseM** (**F**unction predictor of **U**ncharacterized **G**ene products by **Asse**ssing high-dimensional community data in **M**icrobiome) is a computational tool based on “guilt by association” to predict functions of novel gene products in the context of microbial communities. It uses machine learning methods to predict functions of microbial proteins by integrating multiple evidences such as gene co-expression patterns from metatranscriptomics (MTX), genomic context from metagenomic (MGX) assemblies, homology-based annotations, domain-domain interaction based annotations, etc.
 
 
 **For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/fugassem/) and read the [FUGAsseM User Manual](https://github.com/biobakery/fugassem/).** 
@@ -74,40 +74,38 @@ You only need to do **any one** of the following options to install the FUGAsseM
 ## 2. FUGAsseM utility: preparing FUGAsseM inputs
 
 ### 2.1 Preparing stratified MTX-based abundance input
-FUGAsseM provides a utility named by fugassem\_generate\_stratified\_mtx\_input to prepare MTX abundance normalized within each taxon for the proteins families assembled from the corresponding metagenomes. Alternatively, users can also get this type of input using other tools, such as [HUMAnN](https://github.com/biobakery/humann). See more guidance on the [manual page](https://github.com/biobakery/fugassem).
+FUGAsseM uses co-expression patterns to predict protein function. It includes a utility called `fugassem_generate_stratified_mtx_input` to prepare the required MTX abundance input file. Protein family abundances are normalized within each taxon. Alternatively, users can also obtain this type of input using other tools such as [HUMAnN](https://github.com/biobakery/humann). See more guidance on the [manual page](https://github.com/biobakery/fugassem).
  
 
-#### 2.1.1 Input files for preparing MTX abundance
+#### 2.1.1 Inputs for preparing MTX abundance file
 
-This tutorial will use demo input files distributed with the FUGAsseM installation under the `examples/raw_input/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
+Five inputs are required including (1) QC'ed shotgun sequencing MTX file, (2) MGX-assembled, non-redundant gene catalogs, (3) nucleotide sequences of the representative genes in the catalogs, (4) protein family level clusters of representative genes, and  (5) taxonomy of the protein families. This tutorial will use demo input files distributed with the FUGAsseM installation under the `examples/raw_input/` directory. These demo files were generated using the HMP2 MGX and MTX data. If you installed with `pip` or `conda` and do not have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
-* QC'ed shotgun sequencing metatranscriptome file (fastq, fastq.gz, fasta, or fasta.gz format), e.g. "raw_input" folder including:
+* QC'ed shotgun sequencing MTX files (fastq, fastq.gz, fasta, or fasta.gz format):
 	- [sample1_R1.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample1_R1.fastq.gz)
 	- [sample1_R2.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample1_R2.fastq.gz)
 	- [sample2_R1.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample2_R1.fastq.gz)
 	- [sample2_R2.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample2_R2.fastq.gz)
-* clustering file of non-redundant gene catalogs (extended-fasta format): [demo_genecatalogs.clstr](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_genecatalogs.clstr)
-* nucleotide sequences of representatives for non-redundant gene catalogs (fasta format): [demo_genecatalogs.centroid.fna](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_genecatalogs.centroid.fna)
-* clustering file of protein families clustered by non-redundant gene catalogs (extended-fasta format): [demo_proteinfamilies.clstr](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies.clstr)
-* taxonomy file of protein families clustered by non-redundant gene catalogs (tsv format): [demo\_proteinfamilies\_annotation.taxonomy.tsv](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies_annotation.taxonomy.tsv)
-
-These two demo samples, the gene catalogs and protein families were taken from the HMP2 as examples. 
+* Non-redundant gene catalogs(extended-fasta format): [demo_genecatalogs.clstr](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_genecatalogs.clstr)
+* Nucleotide sequences of representatives in non-redundant gene catalogs (fasta format): [demo_genecatalogs.centroid.fna](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_genecatalogs.centroid.fna)
+* Protein family level clusters of non-redundant gene catalogs (extended-fasta format): [demo_proteinfamilies.clstr](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies.clstr)
+* Taxonomy file of protein families (tsv format): [demo\_proteinfamilies\_annotation.taxonomy.tsv](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies_annotation.taxonomy.tsv)
 
 
 #### 2.1.2 Demo run of preparing MTX abundance
-This utility (1) maps MTX shotgun reads against MGX-assembled gene catalogs, (2) sums up the quantified abundance of gene catalogs to protein families level, (3) normalize the protein-family-based MTX abundance within each stratified taxon. The output of this utility can be taken as FUGAsseM's input.
+This utility (1) maps MTX shotgun reads against MGX-assembled gene catalogs, (2) sums up the quantified abundance of gene catalogs to teh level of protein families, and (3) normalizes the protein-family-based MTX abundance within each taxon. The output of this utility is the input for FUGAsseM's function prediction algorithm.
 
-If you installed from conda / pip, download them here and save them to `fugassem/raw_input` directory. If you installed from source, copy them from the fugassem source package to `fugassem/raw_input`. 
+If you installed from conda / pip, download them here and save them to `fugassem/examples/raw_input` directory. If you installed from source, copy them from the fugassem source package to `fugassem/examples/raw_input`. 
 
 In the VM, navigate to the correct directory with:
 ```
-cd ~/Tutorials/fugassem
+cd ~/Tutorials/fugassem/examples/
 ```
 
-Use the input files from `fugassem/raw_input` to run the command:
+Use the input files from `fugassem/examples/raw_input` to run the command:
 
 ```
-fugassem_generate_stratified_mtx_input --taxon-level Species --gene-catalog raw_input/demo_genecatalogs.clstr --gene-catalog-seq raw_input/demo_genecatalogs.centroid.fna --protein-family raw_input/demo_proteinfamilies.clstr --family-taxonomy raw_input/demo_proteinfamilies_annotation.taxonomy.tsv --basename demo --input raw_input --output output/fugassem_input_prep
+fugassem_generate_stratified_mtx_input --taxon-level Species --gene-catalog raw_input/demo_genecatalogs.clstr --gene-catalog-seq raw_input/demo_genecatalogs.centroid.fna --protein-family raw_input/demo_proteinfamilies.clstr --family-taxonomy raw_input/demo_proteinfamilies_annotation.taxonomy.tsv --basename demo --input raw_input --output example_output/fugassem_input_prep
 ```
 
 On the terminal, you will notice tasks being initiated and completed.
@@ -121,35 +119,24 @@ On the terminal, you will notice tasks being initiated and completed.
 
 **Note:**
 
-* The input directory should contain quality-controlled shotgun sequencing metatranscriptome files (fastq, fastq.gz, fasta, or fasta.gz format).
-* The required assembled gene catalogs and protein families can be generated by [MetaWIBELE](https://github.com/biobakery/metawibele).
+* Required assembled gene catalogs and protein families can be generated by [MetaWIBELE](https://github.com/biobakery/metawibele).
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The preprocessing workflow will run with the default settings for all subtasks. You can change the command line parameters to customize your settings for the preprocessing workflow. 
 	* For example, if your samples have a different file type extension or different paired-end labels you can modify the default settings when running the assembly task using the command line parameters `--extension` and `--extension-paired`. Using the text that follows after `$SAMPLE` in the input file name specify: `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"`
 * To write the log and err files in the working directory, add `>prep_fugassem_mtx_input.log 2>prep_fugassem_mtx_input.err` after the command above.
 
 
-#### 2.1.3 Output files of preparing MTX abundance
+#### 2.1.3 Output files
 
 **Main output files**
 
-The main output file is a normalized MTX abundance tale:
+The main output is a TSV file `example_output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv` containing MTX abundances of protein families normalized within a taxon:
 
-```
-output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv
-
-```
-
-The pre-generated demo files can be directly downloaded here:
-
-- [demo.proteinfamilies.nrm.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv)
-
-
-##### demo.proteinfamilies.nrm.tsv
+The pre-generated output file can be directly downloaded here [demo.proteinfamilies.nrm.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv)
 
 To view this file, enter:
 ```
-less output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv		
+less example_output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv		
 ```
 which yields:
 
@@ -161,38 +148,28 @@ Cluster_1022791|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enteroba
 Cluster_1022793|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enterobacterales.f__Enterobacteriaceae.g__Escherichia.s__Escherichia_coli	0	5432.9
 ...
 ```
-	
-* This file provides the normalized MTX abundance stratified in each taxon for each protein family (rows) in each sample (columns) (TSV format file). 
 
 
 ### 2.2 Preparing evidence input
-FUGAsseM provides another utility to prepare evidence inputs used by FUGAsseM based on the outputs of [MetaWIBELE](https://github.com/biobakery/metawibele) and homology-based annotation, including the annotation file of MetaWIBELE, assembled information file, homologous information, etc. This utility generates evidence files such as raw GO annotations, domain-based annotation evidence, and assembly-based annotation evidence.
+FUGAsseM provides another utility to prepare evidence input files based on the outputs of [MetaWIBELE](https://github.com/biobakery/metawibele) and homology-based annotation that are used by FUGAsseM for function prediction. The inputs for this utility include the annotation file of MetaWIBELE, assembly (contig) information file, homology information, etc. This utility generates evidence files such as raw GO annotations, domain-based annotation evidence, and assembly-based annotation evidence.
  
 
 #### 2.2.1 Input files for preparing evidence
 
-This tutorial will use demo input files distributed with the FUGAsseM installation under the `examples/raw_input/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
+This tutorial will use demo input files (generated from the HMP2 data) distributed with the FUGAsseM installation under the `examples/raw_input/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
 * MetaWIBELE's annotation file (TSV format): [demo_proteinfamilies_annotation.tsv](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies_annotation.tsv)
-* clustering file of protein families clustered by non-redundant gene catalogs (extended-fasta format): [demo_proteinfamilies.clstr](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies.clstr)
-* source assembled contigs of assembled genes file (TSV format): [demo_gene_info.tsv](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_gene_info.tsv)
-* UniRef50-like clustering annotation file (TSV format): [demo_map_proteinfamilies.ident50.tsv] (https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_map_proteinfamilies.ident50.tsv) 
-
-These protein families and annotations were taken from the HMP2 as examples. 
-
+* Protein family level clusters of non-redundant gene catalogs (extended-fasta format): [demo_proteinfamilies.clstr](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies.clstr)
+* Source assembled contigs of assembled genes (TSV format): [demo_gene_info.tsv](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_gene_info.tsv)
+* UniRef50-like clusters of protein families (TSV format): [demo_map_proteinfamilies.ident50.tsv] (https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_map_proteinfamilies.ident50.tsv) 
 
 #### 2.2.2 Demo run of preparing evidence
-If you installed from conda / pip, download them here and save them to `fugassem/raw_input` directory. If you installed from source, copy them from the fugassem source package to `fugassem/raw_input`. 
+If you installed from conda / pip, download them here and save them to `fugassem/examples/raw_input` directory. If you installed from source, copy them from the fugassem source package to `fugassem/examples/raw_input`. 
 
-In the VM, navigate to the correct directory with:
-```
-cd ~/Tutorials/fugassem
-```
-
-Use the input files from `fugassem/raw_input` to run the command:
+Use the input files from `fugassem/examples/raw_input` to run the command:
 
 ```
-fugassem_generate_annotation_input --clust-file raw_input/demo_proteinfamilies.clstr --contig --gene-info raw_input/demo_gene_info.tsv --homology --homology-ann raw_input/demo_map_proteinfamilies.ident50.tsv --basename demo_proteinfamilies --input raw_input/demo_proteinfamilies_annotation.tsv --output output/fugassem_input_prep 
+fugassem_generate_annotation_input --clust-file raw_input/demo_proteinfamilies.clstr --contig --gene-info raw_input/demo_gene_info.tsv --homology --homology-ann raw_input/demo_map_proteinfamilies.ident50.tsv --basename demo_proteinfamilies --input raw_input/demo_proteinfamilies_annotation.tsv --output example_output/fugassem_input_prep 
 ```
 
 On the terminal, you will notice tasks being initiated and completed.
