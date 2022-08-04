@@ -307,7 +307,6 @@ Cluster_101048  0       1.0     1.0     1.0     0       0       0       1.0     
 	
 * This file provides information GO annotations of protein families based on homology (Uniref50) between protein families and raw GO annotations that will be used as one type of vector evidence (TSV format).
 
-----
 
 
 ----
@@ -358,7 +357,11 @@ less -S input/demo_proteinfamilies.GO.simple.tsv
 ```
 which yields:
 ```
-ADD HERE
+Cluster_100559  GO:0009058
+Cluster_100559  GO:0016788
+Cluster_1008935 GO:0005985
+Cluster_1008935 GO:0005737
+...
 ```
 
 #### demo\_proteinfamilies.GO.homology.tsv 
