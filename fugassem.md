@@ -291,7 +291,7 @@ Cluster_12531   CSM79HI7_contig_k105_3486
 
 To view this file, enter:
 ```
-less my_output/fugassem_input_prep/demo_proteinfamilies.GO.homology.tsv		
+less -S my_output/fugassem_input_prep/demo_proteinfamilies.GO.homology.tsv		
 ```
 which yields:
 
