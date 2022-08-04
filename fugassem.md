@@ -1,6 +1,6 @@
 <h1>Welcome to the FUGAsseM tutorial</h1>
 
-**FUGAsseM** (**F**unction predictor of **U**ncharacterized **G**ene products by **Asse**ssing high-dimensional community data in **M**icrobiome) is a computational tool based on “guilt by association” to predict functions of novel gene products in the context of microbial communities. It uses machine learning methods to predict functions of microbial proteins by integrating multiple evidences such as gene co-expression patterns from metatranscriptomics (MTX), genomic context from metagenomic (MGX) assemblies, homology-based annotations, domain-domain interaction based annotations, etc.
+**FUGAsseM** (**F**unction predictor of **U**ncharacterized **G**ene products by **Asse**ssing high-dimensional community data in **M**icrobiome) is a computational tool based on “guilt by association” to predict functions of novel gene products in the context of microbial communities. It uses machine learning methods to predict functions of microbial proteins by integrating multiple types of evidence such as gene co-expression patterns from metatranscriptomics (MTX), genomic context from metagenomic (MGX) assemblies, homology-based annotations, domain-domain interaction-based annotations, etc.
 
 
 **For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/fugassem/) and read the [FUGAsseM User Manual](https://github.com/biobakery/fugassem/).** 
@@ -21,7 +21,7 @@ Support for FUGAsseM is available via [the FUGAsseM channel](https://forum.bioba
     	- [2.1.1 Input files for preparing MTX abundance](#211-input-files-preparing-MTX-abundance)
 		- [2.1.2 Demo run of preparing MTX abundance](#212-demo-run-of-preparing-MTX-abundance) 
 		- [2.1.3 Output files of preparing MTX abundance](#213-output-files-of-preparing-MTX-abundance)
-    - [2.2 Preparing evidence input](#22-preparing-evidence-mtx-input)
+    - [2.2 Preparing evidence input](#22-preparing-evidence-input)
     	- [2.2.1 Input files for preparing evidence](#input-files-preparing-evidence)
 		- [2.2.2 Demo run of preparing evidence](#demo-run-of-preparing-evidence) 
 		- [2.2.3 Output files of preparing evidence](#output-files-of-preparing-evidence)
@@ -34,10 +34,10 @@ Support for FUGAsseM is available via [the FUGAsseM channel](https://forum.bioba
     	- [3.3.2 Individual prediction](#332-individual-prediction)
     	- [3.3.3 Intermediate output](#333-intermediate-output)
 - [4. Predicting functions using FUGAsseM with advanced setting](#4-predicting-functions-using-fugassem-with-advanced-setting)
-    - [4.1 Run FUGAsseM for merged informative GO terms](#41-run-fugassem-using-for-informative-GO-terms)
-    - [4.2 Run FUGAsseM for universal informative GO terms](#42-run-fugassem-for-universal-informative-GO-terms)
-    - [4.3 Run FUGAsseM for bug-specific informative GO terms](#42-run-fugassem-for-bug-specific-informative-GO-terms)
-    - [4.4 Run FUGAsseM with selecting bugs](#41-run-fugassem-with-selecting-bugs)
+    - [4.1 Run FUGAsseM with union informative GO terms](#41-run-fugassem-with-union-informative-GO-terms)
+    - [4.2 Run FUGAsseM with universal informative GO terms](#42-run-fugassem-with-universal-informative-GO-terms)
+    - [4.3 Run FUGAsseM with taxon-specific informative GO terms](#43-run-fugassem-with-taxon-specific-informative-GO-terms)
+    - [4.4 Run FUGAsseM with selecting taxa](#44-run-fugassem-with-selecting-bugs)
 <!-- /TOC -->
 
 -----
@@ -49,7 +49,7 @@ Support for FUGAsseM is available via [the FUGAsseM channel](https://forum.bioba
 ### 1.1 Requirements
 
 1. [Python](https://www.python.org/) (version >= 3.7, requiring numpy, pandas
-multiprocessing, sklearn, matplotlib, scipy, goatools, statistics python packages; *tested 3.7*)
+multiprocessing, sklearn, matplotlib, scipy, goatools, statistics, typing python packages; *tested 3.7*)
 2. [AnADAMA2](https://huttenhower.sph.harvard.edu/anadama2) (version >= 0.8.0; *tested 0.8.0*)
 
 
@@ -82,10 +82,10 @@ FUGAsseM uses co-expression patterns to predict protein function. It includes a 
 Five inputs are required including (1) QC'ed shotgun sequencing MTX file, (2) MGX-assembled, non-redundant gene catalogs, (3) nucleotide sequences of the representative genes in the catalogs, (4) protein family level clusters of representative genes, and  (5) taxonomy of the protein families. This tutorial will use demo input files distributed with the FUGAsseM installation under the `examples/raw_input/` directory. These demo files were generated using the HMP2 MGX and MTX data. If you installed with `pip` or `conda` and do not have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
 * QC'ed shotgun sequencing MTX files (fastq, fastq.gz, fasta, or fasta.gz format):
-	- [sample1_R1.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample1_R1.fastq.gz)
-	- [sample1_R2.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample1_R2.fastq.gz)
-	- [sample2_R1.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample2_R1.fastq.gz)
-	- [sample2_R2.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample2_R2.fastq.gz)
+	- [sample1.R1.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample1.R1.fastq.gz)
+	- [sample1.R2.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample1.R2.fastq.gz)
+	- [sample2.R1.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample2.R1.fastq.gz)
+	- [sample2.R2.fastq.gz](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/sample2.R2.fastq.gz)
 * Non-redundant gene catalogs(extended-fasta format): [demo_genecatalogs.clstr](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_genecatalogs.clstr)
 * Nucleotide sequences of representatives in non-redundant gene catalogs (fasta format): [demo_genecatalogs.centroid.fna](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_genecatalogs.centroid.fna)
 * Protein family level clusters of non-redundant gene catalogs (extended-fasta format): [demo_proteinfamilies.clstr](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies.clstr)
@@ -93,7 +93,7 @@ Five inputs are required including (1) QC'ed shotgun sequencing MTX file, (2) MG
 
 
 #### 2.1.2 Demo run of preparing MTX abundance
-This utility (1) maps MTX shotgun reads against MGX-assembled gene catalogs, (2) sums up the quantified abundance of gene catalogs to teh level of protein families, and (3) normalizes the protein-family-based MTX abundance within each taxon. The output of this utility is the input for FUGAsseM's function prediction algorithm.
+This utility (1) maps MTX shotgun reads against MGX-assembled gene catalogs, (2) sums up the quantified abundance of gene catalogs to the level of protein families, and (3) normalizes the protein-family-based MTX abundance within each taxon. The output of this utility is the input for FUGAsseM's function prediction algorithm.
 
 If you installed from conda / pip, download them here and save them to `fugassem/examples/raw_input` directory. If you installed from source, copy them from the fugassem source package to `fugassem/examples/raw_input`. 
 
@@ -132,7 +132,7 @@ On the terminal, you will notice tasks being initiated and completed.
 
 The main output is a TSV file `my_output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv` containing MTX abundances of protein families normalized within a taxon:
 
-The pre-generated output file can be directly downloaded here [demo.proteinfamilies.nrm.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv) and is also stored in the `example_output` folder in the VM.
+The pre-generated output file can be directly downloaded here [demo.proteinfamilies.nrm.tsv](https://github.com/biobakery/fugassem/raw/master/examples/output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv) and is also stored in the `example_output` folder in the VM.
 
 To view this file, enter:
 ```
@@ -205,11 +205,11 @@ my_output/fugassem_input_prep/demo_proteinfamilies.GO.homology.tsv
 
 The pre-generated demo files can be directly downloaded here and are also stored in the `example_output` folder in the VM:
 
-- [demo\_proteinfamilies.GO.simple.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/output/fugassem_input_prep/demo_proteinfamilies.GO.simple.tsv)
-- [demo\_proteinfamilies.pfam.simple.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/output/fugassem_input_prep/demo_proteinfamilies.pfam.simple.tsv)
-- [demo\_proteinfamilies.DDI.simple.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/output/fugassem_input_prep/demo_proteinfamilies.DDI.simple.tsv)
-- [demo\_proteinfamilies.contig.simple.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/output/fugassem_input_prep/demo_proteinfamilies.contig.simple.tsv)
-- [demo\_proteinfamilies.GO.homology.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/output/fugassem_input_prep/demo_proteinfamilies.GO.homology.tsv)
+- [demo\_proteinfamilies.GO.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/output/fugassem_input_prep/demo_proteinfamilies.GO.simple.tsv)
+- [demo\_proteinfamilies.pfam.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/output/fugassem_input_prep/demo_proteinfamilies.pfam.simple.tsv)
+- [demo\_proteinfamilies.DDI.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/output/fugassem_input_prep/demo_proteinfamilies.DDI.simple.tsv)
+- [demo\_proteinfamilies.contig.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/output/fugassem_input_prep/demo_proteinfamilies.contig.simple.tsv)
+- [demo\_proteinfamilies.GO.homology.tsv](https://github.com/biobakery/fugassem/raw/master/examples/output/fugassem_input_prep/demo_proteinfamilies.GO.homology.tsv)
 
 
 ##### **1. demo\_proteinfamilies.GO.simple.tsv**
@@ -247,7 +247,7 @@ Cluster_100559  PF00975
 ...
 ```
 	
-* This file provides the Pfam annotations of protein families that will be used build co-Pfam networks as one type of matrix evidence (TSV format). 
+* This file provides the Pfam annotations of protein families that will be used to build co-Pfam networks as one type of matrix evidence (TSV format). 
 	
 
 ##### **3. demo\_proteinfamilies.DDI.simple.tsv**
@@ -323,12 +323,12 @@ Cluster_101048  0       1.0     1.0     1.0     0       0       0       1.0     
 ### 3.1 FUGAsseM input files
 FUGAsseM requires MTX abundance data and annotation of protein families for function prediction. The input TSV files include:
 
-* Normalized MTX abundance table stratified by taxa, e.g. [demo\_proteinfamilies\_rna\_CPM.stratified\_Species_mtx.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv)
-* GO (raw) annotations for protein families, e.g. [demo_proteinfamilies.GO.simple.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/input/demo_proteinfamilies.GO.simple.tsv)
-* Vector-based evidence 1: GO annotations based on homology between protein families, e.g. [demo_proteinfamilies.GO.homology.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/input/demo_proteinfamilies.GO.homology.tsv)
-* Matrix-based evidence 1: Pfam domain annotations used for building co-pfam network for prediction, e.g. [demo_proteinfamilies.pfam.simple.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/demo_proteinfamilies.pfam.simple.tsv)
-* Matrix-based evidence 2: Domain-Domian interactions for building DDI network for prediction, e.g. [demo_proteinfamilies.DDI.simple.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/demo_proteinfamilies.DDI.simple.tsv)
-* Matrix-based evidence 3: Source MGX-based contigs of protein families for building co-contig network for prediction, e.g. [demo_proteinfamilies.contig.simple.tsv](https://raw.githubusercontent.com/biobakery/fugassem/master/examples/demo_proteinfamilies.contig.simple.tsv)
+* Normalized MTX abundance table stratified by taxa, e.g. [demo\_proteinfamilies\_rna\_CPM.stratified\_Species_mtx.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv)
+* GO (raw) annotations for protein families, e.g. [demo_proteinfamilies.GO.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies.GO.simple.tsv)
+* Vector-based evidence 1: GO annotations based on homology between protein families, e.g. [demo_proteinfamilies.GO.homology.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies.GO.homology.tsv)
+* Matrix-based evidence 1: Pfam domain annotations used for building co-pfam network for prediction, e.g. [demo_proteinfamilies.pfam.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/demo_proteinfamilies.pfam.simple.tsv)
+* Matrix-based evidence 2: Domain-Domian interactions for building DDI network for prediction, e.g. [demo_proteinfamilies.DDI.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/demo_proteinfamilies.DDI.simple.tsv)
+* Matrix-based evidence 3: Source MGX-based contigs of protein families for building co-contig network for prediction, e.g. [demo_proteinfamilies.contig.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/demo_proteinfamilies.contig.simple.tsv)
 	
 This tutorial will use the demo input files distributed with the FUGAsseM installation under the `examples/input/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking the links above and selecting "save link as".
 
@@ -404,7 +404,7 @@ A canonical FUGAsseM run predicts functions of protein families from co-expressi
 fugassem --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --output my_output/fugassem_output_mtx
 ```
 
-When other community-wide data are available, FUGAsseM predicts functions by integrating multiple evidences. If you're on the VM, use the files from `fugassem/examples/input/`. If you installed with `pip` or `conda`, download them here and save them to the `fugassem/examples/input` directory. If you installed from source, copy them from the fugassem source package to the `fugassem/examples/input/` directory. To run integrated function prediction, change to the `fugassem/examples/` directory and run:
+When other community-wide data are available, FUGAsseM predicts functions by integrating multiple pieces of evidence. If you're on the VM, use the files from `fugassem/examples/input/`. If you installed with `pip` or `conda`, download them here and save them to the `fugassem/examples/input` directory. If you installed from source, copy them from the fugassem source package to the `fugassem/examples/input/` directory. To run integrated function prediction, change to the `fugassem/examples/` directory and run:
 
 ```
 fugassem --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv --output my_output/fugassem_output
@@ -467,9 +467,10 @@ Cluster_100559  GO:0004564      GO      0.33    0
 ```
 	
 * This file details the annotation of each protein family in the community (TSV format file). 
-* Protein families are groups of evolutionarily-related protein-coding sequences that often perform similar functions.
-* FUGAsseM annotates protein families by combining global-homology similarity, local-homology similarity, and non-homology-based methods.
-* The annotations for each protein family come from multiple information sources, e.g. biochemical annotation, taxonomic annotation, ecological properties and association with environmental parameters or phenotypes, etc.
+* Protein families are groups of proteins with similar protein-coding sequences that often perform similar functions.
+* FUGAsseM predicts functions of protein families by combining different types of evidence data.
+* The evidence data can be supplied as vector-based evidence (via `--vector-list`) that will be formatted into a single evidence vector, representing gene-over-function relationships.
+* Alternatively, evidence data can be supplied as matrix-based evidence (via `--matrix-list`) that will be formatted as an evidence matrix, representing the interplay networks among genes within species (e.g. co-expression, co-annotation, or co-occurrence patterns).
 
 
 #### 3.3.2 Individual prediction
@@ -499,8 +500,8 @@ Cluster_100559  GO:0003979      GO      0.34    0
 ```
 
 * This file includes the predictions based on co-expression MTX evidence (TSV format file).
-* This file details the prediction of each protein family per function.
-* The predictions for each protein family using one type of evidence data to build the ML classifier.
+* This file details the prediction of each protein family per function per taxon.
+* The predictions for each protein family using one type of evidence data to build an ML classifier.
 
 
 ##### demo\_GO.Escherichia_coli.vector1\_ML.prediction.tsv
@@ -568,9 +569,10 @@ Cluster_100559  GO:0003979      GO      0.18    0
 
 
 ## 4. Predicting functions using FUGAsseM with advanced setting
-FUGAsseM can perform predictions for a defined set of functions. Considering the hierarchical structures of gene ontology, FUGAsseM provides several options to select informative terms (i.e. terms contain a certain number of genes without any child term passing the criteria) for predictions.
+FUGAsseM can perform predictions for a defined set of functions. Considering the hierarchical structures of gene ontology, FUGAsseM provides several options to select informative terms (that contain a certain number of genes without any child term passing the criteria) for predictions. Using the informative GO terms for prediction will help us exclude too broad terms (that represent super general functions and non-informative) and too specific terms (that are specific to a few genes lacking enough data for function prediction).
 
-### 4.1 Run FUGAsseM for merged informative GO terms
+
+### 4.1 Run FUGAsseM with union informative GO terms
 
 ```
 fugassem --go-mode union --go-level 5 --threads 2 --local-job 2 --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv --output my_output/fugassem_output_union
@@ -606,7 +608,7 @@ Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.56    0
 ...
 ```
 		
-### 4.2 Run FUGAsseM for universal informative GO terms
+### 4.2 Run FUGAsseM with universal informative GO terms
 
 ```
 fugassem --go-mode universal --go-level 5 --threads 2 --local-job 2 --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv  --output my_output/fugassem_output_universal
@@ -640,7 +642,7 @@ Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.38    0
 ...
 ```
 	
-### 4.3 Run FUGAsseM for bug-specific informative GO terms
+### 4.3 Run FUGAsseM with taxon-specific informative GO terms
 
 ```
 fugassem --go-mode "bug-specific" --go-level 5 --threads 2 --local-job 2 --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv --output my_output/fugassem_output_bug_specific
@@ -650,7 +652,7 @@ fugassem --go-mode "bug-specific" --go-level 5 --threads 2 --local-job 2 --basen
 **Note:**
 
 * In the command replaces `my_output/fugassem_output_bug_specific` with the path to the folder where you want to write the output files. 
-* This run will assign annotations of informative GO terms specific to each species to the protein families. 
+* This run will assign annotations of informative GO terms specific to each taxon to the protein families. 
 
 **Main output file**
 	
@@ -675,7 +677,7 @@ Cluster_100559  GO:0005886:[CC] plasma membrane CC      0.4     0
 ...
 ```
 	
-### 4.4 Run FUGAsseM with selecting bugs
+### 4.4 Run FUGAsseM with selecting taxa
 
 ```
 fugassem --minimum-prevalence 0.01 --minimum-number 20 --minimum-coverage 0.1 --go-mode union --go-level 5 --threads 2 --local-job 2 --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --output my_output/fugassem_output_union_advanced
@@ -685,8 +687,8 @@ fugassem --minimum-prevalence 0.01 --minimum-number 20 --minimum-coverage 0.1 --
 **Note:**
 
 * In the command replaces `my_output/fugassem_output_union_advanced` with the path to the folder where you want to write the output files. 
-* This process will select species that contains at least certain fraction of  annotated proteins with higher abundance and prevalence than the minimums.
-* This run will assign annotations of integrated informative GO terms across selected species to the protein families. 
+* This process will select species that contain at least a certain fraction of annotated proteins with higher abundance and prevalence than the minimums.
+* This run will assign annotations of integrated informative GO terms across selected taxa to the protein families. 
 
 **Main output file**
 	
