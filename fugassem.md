@@ -160,7 +160,7 @@ This tutorial will use demo input files (generated from the HMP2 data) distribut
 * MetaWIBELE's annotation file (TSV format): [demo_proteinfamilies_annotation.tsv](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies_annotation.tsv)
 * Protein family level clusters of non-redundant gene catalogs (extended-fasta format): [demo_proteinfamilies.clstr](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_proteinfamilies.clstr)
 * Source assembled contigs of assembled genes (TSV format): [demo_gene_info.tsv](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_gene_info.tsv)
-* UniRef50-like clusters of protein families (TSV format): [demo_map_proteinfamilies.ident50.tsv] (https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_map_proteinfamilies.ident50.tsv) 
+* UniRef50-like clusters of protein families (TSV format): [demo_map_proteinfamilies.ident50.tsv](https://github.com/biobakery/fugassem/raw/master/examples/raw_input/demo_map_proteinfamilies.ident50.tsv) 
 
 #### 2.2.2 Demo run of preparing evidence
 If you installed from conda / pip, download them here and save them to `fugassem/examples/raw_input` directory. If you installed from source, copy them from the fugassem source package to `fugassem/examples/raw_input`. 
