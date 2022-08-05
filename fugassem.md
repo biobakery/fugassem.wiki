@@ -415,7 +415,8 @@ fugassem --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratifie
 
 
 **Note:**
-
+* The evidence data can be supplied as vector-based evidence (via `--vector-list`) that will be formatted into a single evidence vector, representing gene-over-function relationships.
+* Alternatively, evidence data can be supplied as matrix-based evidence (via `--matrix-list`) that will be formatted as an evidence matrix, representing the interplay networks among genes within species (e.g. co-expression, co-annotation, or co-occurrence patterns).
 * In the command replaces `my_output/fugassem_output` with the path to the folder where you want to write the output files. 
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings used to run all modules. These settings will work for most data sets. If you need to modify the default settings, you can use command line parameters to customize the characterization workflow settings. For example, you can run with one or more bypass options (for information on bypass options, see the section [Workflow bypass mode](https://github.com/biobakery/fugassem#workflow-by-bypass-mode)).
@@ -472,8 +473,7 @@ Cluster_100559  GO:0004564      GO      0.33    0
 * This file details the annotation of each protein family in the community (TSV format file). 
 * Protein families are groups of proteins with similar protein-coding sequences that often perform similar functions.
 * FUGAsseM predicts functions of protein families by combining different types of evidence data.
-* The evidence data can be supplied as vector-based evidence (via `--vector-list`) that will be formatted into a single evidence vector, representing gene-over-function relationships.
-* Alternatively, evidence data can be supplied as matrix-based evidence (via `--matrix-list`) that will be formatted as an evidence matrix, representing the interplay networks among genes within species (e.g. co-expression, co-annotation, or co-occurrence patterns).
+
 
 
 #### 3.3.2 Individual prediction
