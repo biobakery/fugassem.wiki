@@ -147,7 +147,6 @@ Bacteroides_thetaiotaomicron  Cluster_1024034  GO:0003824  GO        0.22   0
 .
 .
 .
-Escherichia_coli              feature          func        category  score  raw_ann
 Escherichia_coli              Cluster_100559   GO:0000271  GO        0.45   0
 Escherichia_coli              Cluster_100559   GO:0003677  GO        0.35   0
 Escherichia_coli              Cluster_100559   GO:0003700  GO        0.61   0
@@ -282,7 +281,6 @@ Bacteroides_thetaiotaomicron  Cluster_1024034  GO:0003824  GO        0.29   0
 .
 .
 .
-Escherichia_coli              feature          func        category  score  raw_ann
 Escherichia_coli              Cluster_100559   GO:0000271  GO        0.12   0
 Escherichia_coli              Cluster_100559   GO:0003677  GO        0.14   0
 Escherichia_coli              Cluster_100559   GO:0003700  GO        0.33   0
