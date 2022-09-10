@@ -363,7 +363,7 @@ Escherichia_coli              Cluster_100559   GO:0003700  GO        0.33   0
 
 	
 
-#### 2.2.4 Visualize results
+#### 2.2.4 Visualizing results
 
 `FUGAsseM` provides a visualization utility to quantify the performance of prediction using a cross-validation approach (i.e. treating the original annotation as true labels).
 
