@@ -378,7 +378,7 @@ which yields a PDF file including the AUC figures of each GO term: `my_output/fu
 
 <img src="https://github.com/biobakery/fugassem/raw/master/examples/output/fugassem_output/Ecoli.coexp_ML.GO0005886.auc.png" width="500">
 
-to quantify the performance of prediction based on integrated evidence in *E. coli*, type:
+To quantify the performance of prediction based on integrated evidence in *E. coli*, type:
 
 ```
 fugassem_performance_vis -i my_output/fugassem_output/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv \ 
