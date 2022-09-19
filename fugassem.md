@@ -32,6 +32,10 @@ Support for FUGAsseM is available via [the FUGAsseM channel](https://forum.bioba
     - [3.2 Run FUGAsseM with universal informative GO terms](#32-run-fugassem-with-universal-informative-GO-terms)
     - [3.3 Run FUGAsseM with taxon-specific informative GO terms](#33-run-fugassem-with-taxon-specific-informative-GO-terms)
     - [3.4 Run FUGAsseM with selecting taxa](#34-run-fugassem-with-selecting-taxa)
+- [4. Advanced topics](#4-advanced-topics)
+    - [4.1 Preparing stratified MTX abundance input](#41-preparing-stratified-mtx-abundance-input)
+    - [4.2 Preparing evidence input](#42-preparing-evidence-input)
+
 
 
 -----
@@ -71,7 +75,7 @@ cd ~/Tutorials/fugassem/examples/
 ```
 
 ### 2.1 Coexpression-based prediction
-The steps in the canonical function prediction workflow of FUGAsseM which uses MTX coexpression profiles and raw GO annotations include: (1) preparing protein families and annotations, (2) building coexpression profiles of proteins within each taxon, and (3) building a machine learning classifier for function prediction. Please see **Advanced Topics** for steps (1) and (2).
+The steps in the canonical function prediction workflow of FUGAsseM which uses MTX coexpression profiles and raw GO annotations include: (1) preparing protein families and annotations, (2) building coexpression profiles of proteins within each taxon, and (3) building a machine learning classifier for function prediction. Please see [Advanced Topics](#4-advanced-topics) for steps (1) and (2).
 
 #### 2.1.1 Inputs
 The input files for running coexpression-based prediction can be found in the `fugassem/examples/input/` directory. If you installed with `pip` or `conda`, download them here and save them to the `fugassem/examples/input` directory. If you installed from source, copy them from the fugassem source package to the `fugassem/examples/input/` directory. The inputs include (1) the protein families MTX abundances file `demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv` and (2) raw GO annotations for some of these protein families `demo_proteinfamilies.GO.simple.tsv`. 
@@ -180,7 +184,7 @@ The output prediction files containing the terms 'coexp' instead of 'finalized' 
 ### 2.2 Integrated prediction
 When other community-wide data are available, FUGAsseM can predict functions by integrating coexpression with other pieces of evidence. The additional steps in this workflow are building individual machine learning classifiers for each type of evidence including coexpression as discussed above and integration to generate an ensemble classifier for final function prediction. 
 
-This optional evidence can be formatted as vector-based evidence and matrix-based evidence, where the former represents a vector of gene-over-function relationships and the latter represents a matrix of the interplay networks among genes within species (e.g. co-expression, co-annotation or co-occurrence patterns). Evidence such as homology between protein families, gene neighborhood, and domain-domain interactions may be included. Information on how to generate such additional input evidence data is included under **Advanced Topics**.
+This optional evidence can be formatted as vector-based evidence and matrix-based evidence, where the former represents a vector of gene-over-function relationships and the latter represents a matrix of the interplay networks among genes within species (e.g. co-expression, co-annotation or co-occurrence patterns). Evidence such as homology between protein families, gene neighborhood, and domain-domain interactions may be included. Information on how to generate such additional input evidence data is included under [Advanced Topics](#4-advanced-topics).
 
 
 #### 2.2.1 Inputs
@@ -547,3 +551,57 @@ Cluster_100559   GO:0005737:[CC] cytoplasm                                  CC  
 Cluster_100559   GO:0005886:[CC] plasma membrane                            CC        0.13                 0
 ...
 ```
+
+## 4. Advanced topics
+### 4.1 Preparing stratified MTX abundance input
+
+* FUGAsseM includes a utility called `fugassem_generate_stratified_mtx_input` to prepare the required MTX abundance input file in which protein family abundances are normalized within each taxon. Users can also obtain this type of input using other tools such as [HUMAnN](https://github.com/biobakery/humann).
+* Five inputs are required including (1) QC'ed shotgun sequencing MTX file, (2) MGX-assembled, non-redundant gene catalogs, (3) nucleotide sequences of the representative genes in the catalogs, (4) protein family level clusters of representative genes, and (5) taxonomy of the protein families.
+* This utility (1) maps MTX shotgun reads against MGX-assembled gene catalogs, (2) sums up the quantified abundance of gene catalogs to the level of protein families, and (3) normalizes the protein-family-based MTX abundance within each taxon. Example files are provided in the `raw_input` directory in the VM. The stratified MTX abundance file can be created with the command:
+
+```
+fugassem_generate_stratified_mtx_input --taxon-level Species \
+--gene-catalog raw_input/demo_genecatalogs.clstr \
+--gene-catalog-seq raw_input/demo_genecatalogs.centroid.fna \
+--protein-family raw_input/demo_proteinfamilies.clstr \
+--family-taxonomy raw_input/demo_proteinfamilies_annotation.taxonomy.tsv \
+--basename demo --input raw_input --output my_output/fugassem_input_prep
+```
+
+* The main output is a TSV file `my_output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv` containing MTX abundances of protein families normalized within a taxon which looks like:
+```
+ID	sample1	sample2
+Cluster_100569|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enterobacterales.f__Enterobacteriaceae.g__Escherichia.s__Escherichia_coli	26585.4	5199.89
+Cluster_1022788|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enterobacterales.f__Enterobacteriaceae.g__Escherichia.s__Escherichia_coli	0	19218.2
+Cluster_1022791|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enterobacterales.f__Enterobacteriaceae.g__Escherichia.s__Escherichia_coli	0	18934.2
+Cluster_1022793|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enterobacterales.f__Enterobacteriaceae.g__Escherichia.s__Escherichia_coli	0	5432.9
+...
+```
+* For more details, please see the [User Manual](https://github.com/biobakery/fugassem).
+
+### 4.2 Preparing evidence input
+
+* FUGAsseM provides another utility `fugassem_generate_annotation_input` to prepare evidence input files based on the outputs of [MetaWIBELE](https://github.com/biobakery/metawibele) and homology-based annotation that are used by FUGAsseM for function prediction.
+* Inputs may include the annotation file of MetaWIBELE (which includes Pfam and domain-domain interactions) and information about gene neighborhood (contig), and homology (Uniref 50) of protein families. 
+* The utility will then create the respective vector and matrix based evidence files that are used in the integrated (full model) prediction. Example files are provided in the `raw_input` directory in the VM. The output files can be created with the command:
+
+```
+fugassem_generate_annotation_input --input raw_input/demo_proteinfamilies_annotation.tsv \
+--clust-file raw_input/demo_proteinfamilies.clstr \
+--contig --gene-info raw_input/demo_gene_info.tsv \
+--homology --homology-ann raw_input/demo_map_proteinfamilies.ident50.tsv \
+--basename demo_proteinfamilies  --output my_output/fugassem_input_prep 
+```
+* The following are the main output files (contents shown under [Section 2.2.1](#221-inputs))
+	
+```
+my_output/fugassem_input_prep/demo_proteinfamilies.GO.simple.tsv
+my_output/fugassem_input_prep/demo_proteinfamilies.pfam.simple.tsv
+my_output/fugassem_input_prep/demo_proteinfamilies.DDI.simple.tsv
+my_output/fugassem_input_prep/demo_proteinfamilies.contig.simple.tsv
+my_output/fugassem_input_prep/demo_proteinfamilies.GO.homology.tsv
+```
+* For more details, please see the [User Manual](https://github.com/biobakery/fugassem).
+
+
+
