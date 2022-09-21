@@ -555,6 +555,14 @@ Cluster_100559   GO:0005886:[CC] plasma membrane                            CC  
 ## 4. Advanced topics
 ### 4.1 Preparing stratified MTX abundance input
 
+FUGAsseM takes a stratified MTX abundance table as input (that is normalized within each taxon). Users may provide this table using their own analysis or use one of two options as bellow.
+
+**Option 1: Reference-based approach**
+	
+Users can also obtain this type of input using other tools such as [HUMAnN](https://github.com/biobakery/humann) which aligns MTX shortgun reads against reference proteins and quantifies MTX abundance within species. This stratified MTX abundance table should be normalized within each taxon by either [HUMAnN](https://github.com/biobakery/humann)’s utility [humann\_renorm\_table](https://github.com/biobakery/humann#humann_renorm_table) or FUGAsseM’s utility fugassem\_abundance\_normalization.
+
+**Option 2: Reference-based approach**
+
 * FUGAsseM includes a utility called `fugassem_generate_stratified_mtx_input` to prepare the required MTX abundance input file in which protein family abundances are normalized within each taxon. Users can also obtain this type of input using other tools such as [HUMAnN](https://github.com/biobakery/humann).
 * Five inputs are required including (1) QC'ed shotgun sequencing MTX file, (2) MGX-assembled, non-redundant gene catalogs, (3) nucleotide sequences of the representative genes in the catalogs, (4) protein family level clusters of representative genes, and (5) taxonomy of the protein families.
 * This utility (1) maps MTX shotgun reads against MGX-assembled gene catalogs, (2) sums up the quantified abundance of gene catalogs to the level of protein families, and (3) normalizes the protein-family-based MTX abundance within each taxon. Example files are provided in the `raw_input` directory in the VM. The stratified MTX abundance file can be created with the command:
@@ -579,9 +587,12 @@ Cluster_1022793|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enteroba
 ```
 * For more details, please see the [User Manual](https://github.com/biobakery/fugassem).
 
+
 ### 4.2 Preparing evidence input
 
-* FUGAsseM provides another utility `fugassem_generate_annotation_input` to prepare evidence input files based on the outputs of [MetaWIBELE](https://github.com/biobakery/metawibele) and homology-based annotation that are used by FUGAsseM for function prediction.
+FUGAsseM provides other utilities to prepare optional evidence data used for prediction. This utility generates evidence files such as raw functional annotations, domain-based annotation evidence, assembly-based annotation evidence.
+
+* FUGAsseM provides `fugassem_generate_annotation_input` to prepare evidence input files based on the outputs of [MetaWIBELE](https://github.com/biobakery/metawibele) and homology-based annotation that are used by FUGAsseM for function prediction.
 * Inputs may include the annotation file of MetaWIBELE (which includes Pfam and domain-domain interactions) and information about gene neighborhood (contig), and homology (Uniref 50) of protein families. 
 * The utility will then create the respective vector and matrix based evidence files that are used in the integrated (full model) prediction. Example files are provided in the `raw_input` directory in the VM. The output files can be created with the command:
 
@@ -602,6 +613,4 @@ my_output/fugassem_input_prep/demo_proteinfamilies.contig.simple.tsv
 my_output/fugassem_input_prep/demo_proteinfamilies.GO.homology.tsv
 ```
 * For more details, please see the [User Manual](https://github.com/biobakery/fugassem).
-
-
 
