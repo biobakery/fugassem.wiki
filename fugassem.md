@@ -555,7 +555,7 @@ Cluster_100559   GO:0005886:[CC] plasma membrane                            CC  
 ## 4. Advanced topics
 ### 4.1 Preparing stratified MTX abundance input
 
-FUGAsseM takes a stratified MTX abundance table as input (that is normalized within each taxon). Users may provide this table using their own analysis or use one of two options as bellow.
+FUGAsseM takes a stratified MTX abundance table as input (that is normalized within each taxon). Users may provide this table using their own analysis or use one of two options as below.
 
 **Option 1: Reference-based approach**
 	
