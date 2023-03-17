@@ -1,6 +1,6 @@
 <h1>Welcome to the FUGAsseM tutorial</h1>
 
-**FUGAsseM** (**F**unction predictor of **U**ncharacterized **G**ene products by **Asse**ssing high-dimensional community data in **M**icrobiome) is a computational tool based on “guilt by association” to predict functions of novel gene products in the context of microbial communities. It uses machine learning methods to predict functions of microbial proteins by integrating multiple types of evidence such as gene co-expression patterns from metatranscriptomics (MTX), and optionally, genomic context from metagenomic (MGX) assemblies, homology-based annotations, domain-domain interaction-based annotations, etc.
+**FUGAsseM** (**F**unction predictor of **U**ncharacterized **G**ene products by **Asse**ssing high-dimensional community data in **M**icrobiomes) is a computational tool based on “guilt by association” to predict functions of novel gene products in the context of microbial communities. It uses machine learning methods to predict functions of microbial proteins by integrating multiple types of evidence such as gene co-expression patterns from metatranscriptomics (MTX), and optionally, genomic context from metagenomic (MGX) assemblies, homology-based annotations, domain-domain interaction-based annotations, etc.
 
 
 **For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/fugassem/) and read the [FUGAsseM User Manual](https://github.com/biobakery/fugassem/).** 
@@ -78,12 +78,12 @@ cd ~/Tutorials/fugassem/examples/
 The steps in the canonical function prediction workflow of FUGAsseM which uses MTX coexpression profiles and raw GO annotations include: (1) preparing protein families and annotations, (2) building coexpression profiles of proteins within each taxon, and (3) building a machine learning classifier for function prediction. Please see [Advanced Topics](#4-advanced-topics) for steps (1) and (2).
 
 #### 2.1.1 Inputs
-The input files for running coexpression-based prediction can be found in the `fugassem/examples/input/` directory. If you installed with `pip` or `conda`, download them here and save them to the `fugassem/examples/input` directory. If you installed from source, copy them from the fugassem source package to the `fugassem/examples/input/` directory. The inputs include (1) the protein families MTX abundances file `demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv` and (2) raw GO annotations for some of these protein families `demo_proteinfamilies.GO.simple.tsv`. 
+The input files for running coexpression-based prediction can be found in the `fugassem/examples/input/` directory. If you installed it with `pip` or `conda`, download them here and save them to the `fugassem/examples/input` directory. If you installed from source, copy them from the fugassem source package to the `fugassem/examples/input/` directory. The inputs include (1) the protein families MTX abundances file `demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv` and (2) raw GO annotations for some of these protein families `demo_proteinfamilies.GO.simple.tsv`. 
 
 The input TSV files include:
 
 ##### [demo\_proteinfamilies\_rna\_CPM.stratified\_Species\_mtx.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv)
-This file contains the MTX abundances of protein families normalized within a taxon and is used by FUGAsseM to generate the coexpression matrix. In this example, we are using a subset of gut microbiome MTX data from the HMP2 cohort of individuals with IBD and non-IBD controls. Here, a protein family cluster is equivalent to a uniref 90 cluster.
+This file contains the MTX abundances of protein families normalized within a taxon and is used by FUGAsseM to generate the coexpression matrix. In this example, we are using a subset of gut microbiome MTX data from the HMP2 cohort of individuals with IBD and non-IBD controls. Here, a protein family cluster is equivalent to a uniref90 cluster.
 
 To view this file, type:
 ```
@@ -122,12 +122,14 @@ Cluster_1008935 GO:0005737
 To run the canonical FUGAsseM function prediction workflow, type:
 
 ```
-fugassem --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --output my_output/fugassem_output_mtx
+fugassem --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv \
+--input-annotation input/demo_proteinfamilies.GO.simple.tsv \
+--output my_output/fugassem_output_mtx
 ```
 
 **Note:**
 
-* In the command replaces `my_output/fugassem_output_mtx` with the path to the folder where you want to write the output files. 
+* In the command, replace `my_output/fugassem_output_mtx` with the path to the folder where you want to write the output files. 
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings used to run all modules. These settings will work for most data sets. If you need to modify the default settings, you can use command line parameters to customize the characterization workflow settings. For example, you can run with one or more bypass options (for information on bypass options, see the section [Workflow bypass mode](https://github.com/biobakery/fugassem#workflow-by-bypass-mode)).
 
@@ -146,12 +148,11 @@ column -t my_output/fugassem_output_mtx/main/Bacteroides_thetaiotaomicron/demo_G
 which yields:
 
 ```
-feature          func        category  score  raw_ann
-Cluster_1024034  GO:0000155  GO        0.75   1
-Cluster_1024034  GO:0003700  GO        0.73   1
-Cluster_1024034  GO:0003824  GO        0.22   0
-Cluster_1024034  GO:0004673  GO        0.8    1
-Cluster_1024034  GO:0005887  GO        0.77   1
+feature func    category        score   raw_ann
+Cluster_1024034 GO:0000155      GO      0.75    1
+Cluster_1024034 GO:0003700      GO      0.73    1
+Cluster_1024034 GO:0003824      GO      0.22    0
+Cluster_1024034 GO:0004673      GO      0.8     1
 ```
 
 ##### merged/demo\_GO.finalized\_ML.prediction.tsv
@@ -166,16 +167,16 @@ column -t my_output/fugassem_output_mtx/merged/demo_GO.finalized_ML.prediction.t
 which yields:
 
 ```
-taxon                         feature          func        category  score  raw_ann
-Bacteroides_thetaiotaomicron  Cluster_1024034  GO:0000155  GO        0.75   1
-Bacteroides_thetaiotaomicron  Cluster_1024034  GO:0003700  GO        0.73   1
-Bacteroides_thetaiotaomicron  Cluster_1024034  GO:0003824  GO        0.22   0
+taxon   feature func    category        score   raw_ann
+Bacteroides_thetaiotaomicron    Cluster_1024034 GO:0000155      GO      0.75    1
+Bacteroides_thetaiotaomicron    Cluster_1024034 GO:0003700      GO      0.73    1
+Bacteroides_thetaiotaomicron    Cluster_1024034 GO:0003824      GO      0.22    0
 .
 .
 .
-Escherichia_coli              Cluster_100559   GO:0000271  GO        0.45   0
-Escherichia_coli              Cluster_100559   GO:0003677  GO        0.35   0
-Escherichia_coli              Cluster_100559   GO:0003700  GO        0.61   0
+Escherichia_coli        Cluster_100559  GO:0000271      GO      0.45    0
+Escherichia_coli        Cluster_100559  GO:0003677      GO      0.35    0
+Escherichia_coli        Cluster_100559  GO:0003700      GO      0.61    0
 ```
 **Note:**
 The output prediction files containing the terms 'coexp' instead of 'finalized' are identical since only coexpression is used for prediction. 
@@ -188,19 +189,18 @@ This optional evidence can be formatted as vector-based evidence and matrix-base
 
 
 #### 2.2.1 Inputs
-The input files for running integrated prediction can be found in the `fugassem/examples/input/` directory. If you installed with `pip` or `conda`, download them here and save them to the `fugassem/examples/input` directory. If you installed from source, copy them from the fugassem source package to the `fugassem/examples/input/` directory. The input TSV files include:
+The input files for running integrated prediction can be found in the `fugassem/examples/input/` directory. If you installed it with `pip` or `conda`, download them here and save them to the `fugassem/examples/input` directory. If you installed from source, copy them from the fugassem source package to the `fugassem/examples/input/` directory. The input TSV files include:
 
 * Normalized MTX abundance table stratified by taxa, e.g. [demo\_proteinfamilies\_rna\_CPM.stratified\_Species_mtx.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv) (same as above)
 * GO (raw) annotations for protein families, e.g. [demo_proteinfamilies.GO.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies.GO.simple.tsv) (same as above)
 * Vector-based evidence 1: GO annotations based on homology between protein families, e.g. [demo_proteinfamilies.GO.homology.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies.GO.homology.tsv)
-* Matrix-based evidence 1: Pfam domain annotations used for building co-Pfam network for prediction, e.g. [demo_proteinfamilies.pfam.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies.pfam.simple.tsv)
-* Matrix-based evidence 2: Domain-Domain interactions (DDIs) for building DDI network for prediction, e.g. [demo_proteinfamilies.DDI.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies.DDI.simple.tsv)
-* Matrix-based evidence 3: Source MGX-based contigs of protein families for building co-contig network for prediction, e.g. [demo_proteinfamilies.contig.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies.contig.simple.tsv)
+* Matrix-based evidence 1: Domain-Domain interactions (DDIs) for building DDI networks for prediction, e.g. [demo_proteinfamilies.DDI.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies.DDI.simple.tsv)
+* Matrix-based evidence 2: Source MGX-based contigs of protein families for building co-contig network for prediction, e.g. [demo_proteinfamilies.contig.simple.tsv](https://github.com/biobakery/fugassem/raw/master/examples/input/demo_proteinfamilies.contig.simple.tsv)
 
 Let's see the contents of the additional evidence files:
 
 ##### demo_proteinfamilies.GO.homology.tsv 
-This file provides information GO annotations of protein families based on homology (Uniref50) between protein families and raw GO annotations that will be used as one type of vector evidence. 
+This file provides information on GO annotations of protein families based on homology (Uniref50) between protein families and raw GO annotations that will be used as one type of vector evidence. 
 
 To view this file, type:
 
@@ -219,27 +219,8 @@ Cluster_101048	0	1	0	0
 ...
 ```
 
-##### demo_proteinfamilies.pfam.simple.tsv
-This file provides the Pfam annotations of protein families that will be used to build co-Pfam networks as one type of matrix evidence. 
-
-To view this file, type:
-
-```
-less -S input/demo_proteinfamilies.pfam.simple.tsv 
-```
-
-which yields:
-
-```
-Cluster_100559  PF00501
-Cluster_100559  PF00550
-Cluster_100559  PF00668
-Cluster_100559  PF00975
-...
-```
-
 ##### demo_proteinfamilies.DDI.simple.tsv
-This file provides the domain-domain interaction annotations of protein families that will be used to build DDI network as one type of matrix evidence. 
+This file provides the domain-domain interaction annotations of protein families that will be used to build DDI networks as one type of matrix evidence. 
 
 To view this file, type:
 
@@ -284,7 +265,7 @@ To run integrated function prediction, make sure you are in the `fugassem/exampl
 fugassem --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv \
 --input-annotation input/demo_proteinfamilies.GO.simple.tsv \
 --vector-list input/demo_proteinfamilies.GO.homology.tsv \
---matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv \
+--matrix-list input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv \
 --output my_output/fugassem_output
 ```
 
@@ -296,7 +277,7 @@ fugassem --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratifie
 
 
 #### 2.2.3 Outputs
-All output files will be stored in the `my_output/fugassem_output` directory. The architecture of this directory is similar to that of `fugassem_output_mtx`. Prediction results for each taxon are stored in the `main` folder and combined results in the `merged` folder. Further, each taxon subdirectory contains function prediction results based on integrated evidences (`demo_GO.Escherichia_coli.finalized_ML.prediction.tsv`) as well as individual evidence (other output TSV files). 
+All output files will be stored in the `my_output/fugassem_output` directory. The architecture of this directory is similar to that of `fugassem_output_mtx`. Prediction results for each taxon are stored in the `main` folder and combined results in the `merged` folder. Further, each taxon subdirectory contains function prediction results based on integrated evidence (`demo_GO.Escherichia_coli.finalized_ML.prediction.tsv`) as well as individual evidence (other output TSV files). 
 
 
 ##### Outputs of each taxon
@@ -315,7 +296,6 @@ demo_GO.Escherichia_coli.coexp_ML.prediction.tsv      Escherichia_coli.fugassem.
 demo_GO.Escherichia_coli.finalized_ML.prediction.tsv  feature_maps.txt
 demo_GO.Escherichia_coli.matrix1_ML.prediction.tsv    prediction
 demo_GO.Escherichia_coli.matrix2_ML.prediction.tsv    preprocessing
-demo_GO.Escherichia_coli.matrix3_ML.prediction.tsv
 ```
 
 Here, the most important output file of each taxon is `demo_GO.Escherichia_coli.finalized_ML.prediction.tsv`. 
@@ -329,12 +309,11 @@ column -t my_output/fugassem_output/main/Escherichia_coli/demo_GO.Escherichia_co
 which yields:
 
 ```
-feature          func        category  score  raw_ann
-Cluster_100559   GO:0000271  GO        0.12   0
-Cluster_100559   GO:0003677  GO        0.14   0
-Cluster_100559   GO:0003700  GO        0.33   0
-Cluster_100559   GO:0003979  GO        0.12   0
-Cluster_100559   GO:0004564  GO        0.33   0
+feature func    category        score   raw_ann
+Cluster_100559  GO:0000271      GO      0.16    0
+Cluster_100559  GO:0003677      GO      0.17    0
+Cluster_100559  GO:0003700      GO      0.29    0
+Cluster_100559  GO:0003979      GO      0.15    0
 ```
 
 **Note:** The prediction results by using individual evidence per taxon are in the file: `my_output/fugassem_output/main/Escherichia_coli/demo_GO.Escherichia_coli.$EVIDENCE_TYPE_ML.prediction.tsv` (where `$EVIDENCE_TYPE` = the basename of each evidence).
@@ -351,16 +330,16 @@ column -t my_output/fugassem_output/merged/demo_GO.finalized_ML.prediction.tsv |
 which yields:
 
 ```
-taxon                         feature          func        category  score  raw_ann
-Bacteroides_thetaiotaomicron  Cluster_1024034  GO:0000155  GO        0.97   1
-Bacteroides_thetaiotaomicron  Cluster_1024034  GO:0003700  GO        0.97   1
-Bacteroides_thetaiotaomicron  Cluster_1024034  GO:0003824  GO        0.29   0
+taxon   feature func    category        score   raw_ann
+Bacteroides_thetaiotaomicron    Cluster_1024034 GO:0000155      GO      0.97    1
+Bacteroides_thetaiotaomicron    Cluster_1024034 GO:0003700      GO      0.97    1
+Bacteroides_thetaiotaomicron    Cluster_1024034 GO:0003824      GO      0.34    0
 .
 .
 .
-Escherichia_coli              Cluster_100559   GO:0000271  GO        0.12   0
-Escherichia_coli              Cluster_100559   GO:0003677  GO        0.14   0
-Escherichia_coli              Cluster_100559   GO:0003700  GO        0.33   0
+Escherichia_coli        Cluster_100559  GO:0000271      GO      0.16    0
+Escherichia_coli        Cluster_100559  GO:0003677      GO      0.17    0
+Escherichia_coli        Cluster_100559  GO:0003700      GO      0.29    0
 ```
 
 **Note:** The prediction results by using individual evidence per taxon are in the file: `my_output/fugassem_output/merged/demo_GO.$EVIDENCE_TYPE_ML.prediction.tsv` (where `$EVIDENCE_TYPE` = the basename of each evidence).
@@ -396,9 +375,9 @@ which yields a PDF file including the AUC figures of each GO term: `my_output/fu
 	
 #### 2.2.5 Intermediate files
 * Preprocessing features of each taxon
-	* FUGAsseM preprocesses input evidence data and prepares feature tables for machine learning per taxon. Each type of feature will be used to build an ML classifier. These input data are in the folder: `$OUTPUT_DIR/main/$TAXONNAME/data/`.
-	* All intermediate preprocessing results are in the folder: `$OUTPUT_DIR/main/$TAXONNAME/preprocessing/`.
-	* All intermediate prediction results are in the folder per taxon: `$OUTPUT_DIR/main/$TAXONNAME/prediction/`.
+	* FUGAsseM preprocesses input evidence data and prepares feature tables for machine learning per taxon. Each type of feature will be used to build an ML classifier. These input data are in the folder: `$OUTPUT_DIR/main/$TAXON_NAME/data/`.
+	* All intermediate preprocessing results are in the folder: `$OUTPUT_DIR/main/$TAXON_NAME/preprocessing/`.
+	* All intermediate prediction results are in the folder per taxon: `$OUTPUT_DIR/main/$TAXON_NAME/prediction/`.
 
 
 
@@ -417,13 +396,13 @@ fugassem --go-mode union --go-level 5 --threads 2 --local-job 2 \
 --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv \
 --input-annotation input/demo_proteinfamilies.GO.simple.tsv \
 --vector-list input/demo_proteinfamilies.GO.homology.tsv \
---matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv \
+--matrix-list input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv \
 --output my_output/fugassem_output_union
 ```
 
 **Note:**
 
-* In the command replaces `my_output/fugassem_output_union` with the path to the folder where you want to write the output files. 
+* In the command, replace `my_output/fugassem_output_union` with the path to the folder where you want to write the output files. 
 * Architecture of the output folder is similar to that of `fugassem_output` with the `main` and `merged` subdirectories.
 * This run will assign annotations of integrated informative GO terms across taxa to the protein families. 
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
@@ -438,11 +417,11 @@ column -t -s $'\t' my_output/fugassem_output_union/main/Escherichia_coli/demo_GO
 which yields:
 				
 ```
-feature          func                                                       category  score  raw_ann
-Cluster_100559   GO:0000271:[BP] polysaccharide biosynthetic process        BP        0.0    0
-Cluster_100559   GO:0003700:[MF] DNA-binding transcription factor activity  MF        0.22   0
-Cluster_100559   GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity       MF        0.08   0
-Cluster_100559   GO:0005737:[CC] cytoplasm                                  CC        0.38   0
+feature func    category        score   raw_ann
+Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.05    0
+Cluster_100559  GO:0003700:[MF] DNA-binding transcription factor activity       MF      0.22    0
+Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.04    0
+Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.43    0
 ...
 ```
 		
@@ -457,13 +436,13 @@ fugassem --go-mode universal --go-level 5 --threads 2 --local-job 2 \
 --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv \
 --input-annotation input/demo_proteinfamilies.GO.simple.tsv \
 --vector-list input/demo_proteinfamilies.GO.homology.tsv \
---matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv  \
+--matrix-list input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv  \
 --output my_output/fugassem_output_universal
 ```
 
 **Note:**
 
-* In the command replaces `my_output/fugassem_output_universal` with the path to the folder where you want to write the output files. 
+* In the command, replace `my_output/fugassem_output_universal` with the path to the folder where you want to write the output files. 
 * This run will assign annotations of universal informative GO terms across species to the protein families. 
 
 To view the main output file type:	
@@ -475,11 +454,11 @@ column -t -s $'\t' my_output/fugassem_output_universal/main/Escherichia_coli/dem
 which yields:			
 
 ```
-feature          func                                                             category  score  raw_ann
-Cluster_100559   GO:0000271:[BP] polysaccharide biosynthetic process              BP        0.17   0
-Cluster_100559   GO:0003700:[MF] DNA-binding transcription factor activity        MF        0.05   0
-Cluster_100559   GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity             MF        0.06   0
-Cluster_100559   GO:0005737:[CC] cytoplasm                                        CC        0.33   0
+feature func    category        score   raw_ann
+Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.0     0
+Cluster_100559  GO:0003700:[MF] DNA-binding transcription factor activity       MF      0.1     0
+Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.01    0
+Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.45    0
 ...
 ```
 
@@ -490,12 +469,18 @@ Additionally, FUGAsseM can also provide the option to build "bug-specific" infor
 
 
 ```
-fugassem --go-mode "bug-specific" --go-level 5 --threads 2 --local-job 2 --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv --input-annotation input/demo_proteinfamilies.GO.simple.tsv --vector-list input/demo_proteinfamilies.GO.homology.tsv --matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv --output my_output/fugassem_output_bug_specific
+fugassem --go-mode "taxon-specific" --go-level 5 \
+--threads 2 --local-job 2 -\
+-basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv \
+--input-annotation input/demo_proteinfamilies.GO.simple.tsv \
+--vector-list input/demo_proteinfamilies.GO.homology.tsv \
+--matrix-list input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv \
+--output my_output/fugassem_output_bug_specific
 ```
 
 **Note:**
 
-* In the command replaces `my_output/fugassem_output_bug_specific` with the path to the folder where you want to write the output files. 
+* In the command, replace `my_output/fugassem_output_bug_specific` with the path to the folder where you want to write the output files. 
 * This run will assign annotations of informative GO terms specific to each taxon to the protein families. 
 
 To view the main output file type:	
@@ -507,11 +492,11 @@ column -t -s $'\t' my_output/fugassem_output_bug_specific/main/Escherichia_coli/
 which yields:						
 
 ```
-feature          func                                                       category  score  raw_ann
-Cluster_100559   GO:0000271:[BP] polysaccharide biosynthetic process        BP        0.02   0
-Cluster_100559   GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity       MF        0.06   0
-Cluster_100559   GO:0005737:[CC] cytoplasm                                  CC        0.61   0
-Cluster_100559   GO:0005886:[CC] plasma membrane                            CC        0.36   0
+feature func    category        score   raw_ann
+Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.03    0
+Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.02    0
+Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.61    0
+Cluster_100559  GO:0005886:[CC] plasma membrane CC      0.28    0
 ...
 ```
 	
@@ -524,7 +509,7 @@ Moreover, FUGAsseM provides advanced options to further select taxa for function
 fugassem --minimum-prevalence 0.01 --minimum-number 20 --minimum-coverage 0.1 \
 --go-mode union --go-level 5 --threads 2 --local-job 2 \
 --vector-list input/demo_proteinfamilies.GO.homology.tsv \
---matrix-list input/demo_proteinfamilies.pfam.simple.tsv,input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv \
+--matrix-list input/demo_proteinfamilies.DDI.simple.tsv,input/demo_proteinfamilies.contig.simple.tsv \
 --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratified_Species_mtx.tsv \
 --input-annotation input/demo_proteinfamilies.GO.simple.tsv \
 --output my_output/fugassem_output_union_advanced
@@ -532,7 +517,7 @@ fugassem --minimum-prevalence 0.01 --minimum-number 20 --minimum-coverage 0.1 \
 
 **Note:**
 
-* In the command replaces `my_output/fugassem_output_union_advanced` with the path to the folder where you want to write the output files. 
+* In the command, replace `my_output/fugassem_output_union_advanced` with the path to the folder where you want to write the output files. 
 * This process will select species that contain at least a certain fraction of annotated proteins with higher abundance and prevalence than the minimums.
 * This run will assign annotations of integrated informative GO terms across selected taxa to the protein families. 
 
@@ -544,22 +529,22 @@ column -t -s $'\t' my_output/fugassem_output_union_advanced/main/Escherichia_col
 which yields:			
 
 ```
-feature          func                                                       category  score                raw_ann
-Cluster_100559   GO:0000271:[BP] polysaccharide biosynthetic process        BP        0.18                 0
-Cluster_100559   GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity       MF        0.08                 0
-Cluster_100559   GO:0005737:[CC] cytoplasm                                  CC        0.5                  0
-Cluster_100559   GO:0005886:[CC] plasma membrane                            CC        0.13                 0
+feature func    category        score   raw_ann
+Cluster_100559  GO:0000271:[BP] polysaccharide biosynthetic process     BP      0.02    0
+Cluster_100559  GO:0003979:[MF] UDP-glucose 6-dehydrogenase activity    MF      0.06    0
+Cluster_100559  GO:0005737:[CC] cytoplasm       CC      0.59    0
+Cluster_100559  GO:0005886:[CC] plasma membrane CC      0.19    0
 ...
 ```
 
 ## 4. Advanced topics
 ### 4.1 Preparing stratified MTX abundance input
 
-FUGAsseM takes a stratified MTX abundance table as input (that is normalized within each taxon). Users may provide this table using their own analysis or use one of two options as below.
+FUGAsseM takes a stratified MTX abundance table as input (that is normalized within each taxon). Users may provide this table using their own analysis or use one of two options as fellow.
 
 **Option 1: Reference-based approach**
 	
-Users can also obtain this type of input using other tools such as [HUMAnN](https://github.com/biobakery/humann) which aligns MTX shortgun reads against reference proteins and quantifies MTX abundance within species. This stratified MTX abundance table should be normalized within each taxon by either [HUMAnN](https://github.com/biobakery/humann)’s utility [humann\_renorm\_table](https://github.com/biobakery/humann#humann_renorm_table) or FUGAsseM’s utility fugassem\_abundance\_normalization.
+Users can also obtain this type of input using other tools such as [HUMAnN](https://github.com/biobakery/humann) that aligns MTX shortgun reads against reference proteins and quantifies MTX abundance within species. This stratified MTX abundance table should be normalized within each taxon by either [HUMAnN](https://github.com/biobakery/humann)’s utility [humann\_renorm\_table](https://github.com/biobakery/humann#humann_renorm_table) or FUGAsseM’s utility fugassem\_abundance\_normalization.
 
 **Option 2: Reference-based approach**
 
@@ -577,6 +562,7 @@ fugassem_generate_stratified_mtx_input --taxon-level Species \
 ```
 
 * The main output is a TSV file `my_output/fugassem_input_prep/demo.proteinfamilies.nrm.tsv` containing MTX abundances of protein families normalized within a taxon which looks like:
+
 ```
 ID	sample1	sample2
 Cluster_100569|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enterobacterales.f__Enterobacteriaceae.g__Escherichia.s__Escherichia_coli	26585.4	5199.89
@@ -585,6 +571,7 @@ Cluster_1022791|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enteroba
 Cluster_1022793|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enterobacterales.f__Enterobacteriaceae.g__Escherichia.s__Escherichia_coli	0	5432.9
 ...
 ```
+
 * For more details, please see the [User Manual](https://github.com/biobakery/fugassem).
 
 
@@ -593,7 +580,7 @@ Cluster_1022793|k__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__Enteroba
 FUGAsseM provides other utilities to prepare optional evidence data used for prediction. This utility generates evidence files such as raw functional annotations, domain-based annotation evidence, assembly-based annotation evidence.
 
 * FUGAsseM provides `fugassem_generate_annotation_input` to prepare evidence input files based on the outputs of [MetaWIBELE](https://github.com/biobakery/metawibele) and homology-based annotation that are used by FUGAsseM for function prediction.
-* Inputs may include the annotation file of MetaWIBELE (which includes Pfam and domain-domain interactions) and information about gene neighborhood (contig), and homology (Uniref 50) of protein families. 
+* Inputs may include the annotation file of MetaWIBELE (which includes Pfam-based domain-domain interactions) and information about gene neighborhood (contig), and homology (Uniref 50) of protein families. 
 * The utility will then create the respective vector and matrix based evidence files that are used in the integrated (full model) prediction. Example files are provided in the `raw_input` directory in the VM. The output files can be created with the command:
 
 ```
@@ -607,10 +594,8 @@ fugassem_generate_annotation_input --input raw_input/demo_proteinfamilies_annota
 	
 ```
 my_output/fugassem_input_prep/demo_proteinfamilies.GO.simple.tsv
-my_output/fugassem_input_prep/demo_proteinfamilies.pfam.simple.tsv
 my_output/fugassem_input_prep/demo_proteinfamilies.DDI.simple.tsv
 my_output/fugassem_input_prep/demo_proteinfamilies.contig.simple.tsv
 my_output/fugassem_input_prep/demo_proteinfamilies.GO.homology.tsv
 ```
 * For more details, please see the [User Manual](https://github.com/biobakery/fugassem).
-
